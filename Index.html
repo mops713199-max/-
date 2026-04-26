@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Fake Windows Phone</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    font-family: Segoe UI, sans-serif;
+    color: white;
+}
+
+.phone {
+    width: 360px;
+    height: 640px;
+    margin: 20px auto;
+    background: linear-gradient(#0a0a0a, #111);
+    overflow: hidden;
+    position: relative;
+}
+
+/* экраны */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    left: 100%;
+    transition: 0.3s;
+}
+
+.screen.active {
+    left: 0;
+}
+
+/* заголовок */
+.header {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* плитки */
+.tile {
+    display: inline-block;
+    width: 100px;
+    height: 100px;
+    margin: 5px;
+    background: linear-gradient(135deg, #00c6ff, #0078D7);
+    text-align: center;
+    line-height: 100px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.wide {
+    width: 210px;
+}
+
+/* кнопка назад */
+.back {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: #222;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* контент */
+.app-content {
+    padding: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="phone">
+
+    <!-- главный экран -->
+    <div id="home" class="screen active">
+        <div class="header">Start</div>
+
+        <div class="tile" data-app="browser">Browser</div>
+        <div class="tile" data-app="messages">Messages</div>
+        <div class="tile wide" data-app="music">Music</div>
+    </div>
+
+    <!-- браузер -->
+    <div id="browser" class="screen">
+        <div class="header">Browser</div>
+        <div class="app-content">
+            <button id="openSite">Открыть сайт</button>
+        </div>
+        <div class="back">← Назад</div>
+    </div>
+
+    <!-- сообщения -->
+    <div id="messages" class="screen">
+        <div class="header">Messages</div>
+        <div class="app-content">
+            <p>Мама: Купи хлеб</p>
+            <p>Друг: Погнали гулять</p>
+        </div>
+        <div class="back">← Назад</div>
+    </div>
+
+    <!-- музыка -->
+    <div id="music" class="screen">
+        <div class="header">Music</div>
+        <div class="app-content">
+            <button id="playBtn">▶ Играть</button>
+            <button id="stopBtn">⏹ Стоп</button>
+        </div>
+        <div class="back">← Назад</div>
+    </div>
+
+</div>
+
+<script>
+// навигация
+function openApp(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function goHome() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('home').classList.add('active');
+}
+
+// обработчики
+document.querySelectorAll('[data-app]').forEach(tile => {
+    tile.addEventListener('click', () => {
+        openApp(tile.dataset.app);
+    });
+});
+
+document.querySelectorAll('.back').forEach(btn => {
+    btn.addEventListener('click', goHome);
+});
+
+// браузер
+document.getElementById("openSite").addEventListener("click", () => {
+    window.open("https://example.com", "_blank");
+});
+
+// музыка (frutiger aero стиль)
+let audio = new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b6f1f.mp3");
+
+document.getElementById("playBtn").addEventListener("click", () => {
+    audio.play();
+});
+
+document.getElementById("stopBtn").addEventListener("click", () => {
+    audio.pause();
+    audio.currentTime = 0;
+});
+</script>
+
+</body>
+</html>
